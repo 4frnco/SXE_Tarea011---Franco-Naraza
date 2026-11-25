@@ -1,12 +1,7 @@
-# Tarea 011 – Implantación de Odoo 19 Community
-
-Franco Naraza
-
 # Tarea 011 – Configuración y carga de datos en Odoo 19
 
 **Franco Naraza · 2.º DAM · Sistemas de Xestión Empresarial**
 
-Para esta práctica he vuelto a crear la base `real` de Odoo 19 Community en español, con España como país y sin datos de demostración. En esta base he empezado a configurar Odoo para ParguelaPlus S.L.
 
 ## Apartado 3. Instalación de aplicaciones
 
