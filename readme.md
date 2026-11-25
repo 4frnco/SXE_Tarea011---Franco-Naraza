@@ -16,5 +16,5 @@ instalados**, incluidos los módulos base que ya estaban en Odoo.
 
 ![Módulos instalados tras instalar solo Facturación](capturas/02.png)
 
-Los módulos que aparecían en la lista eran:
+
 
