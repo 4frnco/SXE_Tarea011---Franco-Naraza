@@ -13,6 +13,18 @@ Activé el modo desarrollador y abrí la ficha del módulo **Facturación** (`ac
 
 Después de instalar solo Facturación, volví a **Aplicaciones**, quité los filtros de búsqueda y dejé únicamente **Instalado**. En ese momento aparecían **57 módulos instalados**, incluidos los módulos básicos que ya estaban en la base:
 
+```text
+account, mail, account_add_gln, account_edi_proxy_client, account_edi_ubl_cii, account_payment
+account_peppol, account_peppol_response, account_qr_code_sepa, analytic, api_doc, auth_passkey
+auth_passkey_portal, auth_signup, auth_totp, auth_totp_mail, auth_totp_portal, base
+base_iban, base_import, base_import_module, base_install_request, base_setup, base_vat
+bus, certificate, digest, google_gmail, html_editor, iap
+iap_mail, l10n_es, l10n_es_edi_facturae, mail_bot, microsoft_outlook, partner_autocomplete
+payment, privacy_lookup, product, resource, resource_mail, rpc
+sms, snailmail, snailmail_account, spreadsheet, spreadsheet_account, spreadsheet_dashboard
+spreadsheet_dashboard_account, uom, web, web_tour, web_unsplash, portal
+onboarding, http_routing, phone_validation
+```
 
 ![lol](capturas/02.png)
 
