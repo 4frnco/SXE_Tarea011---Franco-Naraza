@@ -78,3 +78,69 @@ En **Ajustes → Usuarios y compañías → Usuarios**, abrí la ficha de **Admi
 El diseño del PDF se comprobará al imprimir la primera factura de la práctica.
 
 
+## Apartado 5. Importación de contactos y productos
+
+### Ejercicio 3. Importación de datos
+
+Preparé los archivos CSV a partir de `datos_parguelaplus.xlsx`. Los guardé en UTF-8 dentro de `datos/importacion/`, con el mismo contenido que utilicé para importarlos en Odoo. Antes de cada carga comprobé la asignación de las columnas y pulsé **Probar**.
+
+### Orden de importación
+
+| Orden | Fichero | Registros importados |
+| --- | --- | ---: |
+| 1 | `01-etiquetas.csv` | 13 etiquetas de contacto |
+| 2 | `02-clientes-proveedores.csv` | 8 clientes y 5 proveedores |
+| 3 | `03-personas-contacto.csv` | 12 personas de contacto |
+| 4 | `04-categorias-producto.csv` | 6 categorías de producto |
+| 5 | `05-productos.csv` | 13 productos |
+
+### Etiquetas de contacto
+
+De las hojas **Clientes** y **Proveedores** saqué los valores de la columna **Tipo**. Separé las etiquetas que venían juntas en una misma celda, como `Cliente, Mayorista`, y eliminé las repetidas. Importé las 13 etiquetas desde **Contactos → Configuración → Etiquetas**.
+
+![Lista de las 13 etiquetas importadas](capturas/08.png)
+
+### Empresas y autónomos
+
+Junté las hojas **Clientes** y **Proveedores** en un CSV. Añadí el prefijo `ES` a los NIF españoles y `+34` a los teléfonos españoles que venían sin prefijo. Marqué como individuos a **Ferretería O Castro** y **Marta Gómez Fernández** porque en la hoja figuran como autónomos.
+
+Importé los registros desde la lista principal de **Contactos**. Cada registro conserva un ID externo basado en su código original, como `parguela_c001` o `parguela_p001`.
+
+![Lista de clientes y proveedores importados](capturas/09.png)
+
+### Personas de contacto
+
+Utilicé el campo `parent_id/id` para vincular a cada persona con la empresa correspondiente. Por ejemplo, Lucía Pereira Lago y Brais Otero Sanmartín quedaron vinculados a **Distribuciones Atlántico S.L.** mediante el ID externo `parguela_c001`.
+
+![Lucía y Brais vinculados a Distribuciones Atlántico](capturas/010.png)
+
+### Categorías de producto y cuentas contables
+
+Comprobé los códigos completos en el **Plan contable** y los incluí en el CSV de categorías. Asigné la cuenta de gastos `600000` (Compras de mercaderías) a las seis categorías. Para ingresos asigné `705000` (Prestaciones de servicios) a **Servicios** y `700000` (Ventas de mercaderías) a **Formación, Hardware, Periféricos, Redes y Software**.
+
+![Categoría Servicios con sus cuentas contables](capturas/011.png)
+
+### Productos, impuestos y proveedores
+
+Exporté desde Odoo los ID externos de los impuestos de ventas y compras: el **21 % para bienes**, el **21 % para servicios** y el **4 % para bienes**. Usé esos ID en el CSV de productos para asignar los impuestos a cada ficha. Las licencias y los servicios llevan el 21 % de servicios, y el manual `ED-001` lleva el 4 % de bienes.
+
+También incluí los precios de venta, los costes, las categorías y el control de stock indicado en la hoja. En los productos con proveedor habitual indiqué su ID externo y el precio de compra.
+
+Tras importar 13 productos y crear el pack `KIT-001` a mano, el catálogo de ParguelaPlus quedó con las **14 referencias del Excel**. La vista general muestra **17 registros** porque también aparecen `DUA10`, `DUA21` y `DUA4`, tres productos de valoración de IVA en importaciones.
+
+![Catálogo de ParguelaPlus y registros DUA de Odoo](capturas/012.png)
+
+### Ajustes manuales
+
+- **`SV-001` · Hora de soporte técnico.** Activé las unidades de medida y seleccioné **Horas**. El precio quedó en **40,00 € por hora sin IVA** y el coste en **0,00 €**.
+- **`KIT-001` · Pack puesto de trabajo.** Creé el producto como **Combinación**, con un precio de **1.199,00 €**. Añadí una unidad de cada componente según la hoja **Composición de packs**: `HW-001`, `HW-003`, `HW-004` y `SV-002`.
+- **Ferretería O Castro.** Asigné la posición fiscal **Recargo de equivalencia** y marqué **Detectar automáticamente** en su configuración.
+- **Tecnologias do Minho Lda.** Comprobé que el país fuera Portugal y asigné la posición fiscal **Régimen Intracomunitario**.
+
+### Incidencias y soluciones
+
+| Incidencia | Solución |
+| --- | --- |
+| El importador buscaba `Cliente,Mayorista` como categoría de una etiqueta. | Había abierto el CSV desde la vista de etiquetas. Volví a la lista principal de Contactos y lo importé desde allí. |
+| Odoo no encontraba `A Coruña` en el campo Provincia. | Cambié el valor de la provincia a `A Coruña (La Coruña)` en las dos filas afectadas. Conservé la ciudad que figuraba en cada ficha. |
+| Una persona de contacto aparecía como compañía. | Añadí `is_company=False` al CSV de personas y repetí la importación con los mismos ID externos para actualizar las fichas. |
