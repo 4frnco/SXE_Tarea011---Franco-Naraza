@@ -13,18 +13,6 @@ Activé el modo desarrollador y abrí la ficha del módulo **Facturación** (`ac
 
 Después de instalar solo Facturación, volví a **Aplicaciones**, quité los filtros de búsqueda y dejé únicamente **Instalado**. En ese momento aparecían **57 módulos instalados**, incluidos los módulos básicos que ya estaban en la base:
 
-```text
-account, mail, account_add_gln, account_edi_proxy_client, account_edi_ubl_cii, account_payment
-account_peppol, account_peppol_response, account_qr_code_sepa, analytic, api_doc, auth_passkey
-auth_passkey_portal, auth_signup, auth_totp, auth_totp_mail, auth_totp_portal, base
-base_iban, base_import, base_import_module, base_install_request, base_setup, base_vat
-bus, certificate, digest, google_gmail, html_editor, iap
-iap_mail, l10n_es, l10n_es_edi_facturae, mail_bot, microsoft_outlook, partner_autocomplete
-payment, privacy_lookup, product, resource, resource_mail, rpc
-sms, snailmail, snailmail_account, spreadsheet, spreadsheet_account, spreadsheet_dashboard
-spreadsheet_dashboard_account, uom, web, web_tour, web_unsplash, portal
-onboarding, http_routing, phone_validation
-```
 
 ![lol](capturas/02.png)
 
@@ -244,3 +232,50 @@ En la exportación compatible de las facturas emitidas, Odoo generó dos columna
 #### Exportación para la gestoría
 
 Guardé una exportación aparte de los ocho clientes en `datos/exportacion/07-clientes-gestoria.xlsx`. Incluí únicamente **nombre, NIF y dirección postal** (calle, código postal, ciudad, provincia y país).
+
+## Apartado 9. Un módulo más para ParguelaPlus
+
+### Ejercicio 7. Módulo adicional: Proyecto
+
+Elegí **Proyecto** porque ParguelaPlus ofrece soporte técnico y mantenimiento informático. El tablero permite ver qué trabajos están pendientes, cuáles se están realizando y cuáles se han terminado. Para este servicio, ese seguimiento era más útil que gestionar ventas en caja con **Punto de venta** o fichas de personal con **Empleados**.
+
+Consulté la [documentación de Proyecto en Odoo 19](https://www.odoo.com/documentation/19.0/applications/services/project/project_management.html). En mi instalación **Community** pude crear el proyecto, configurar sus etapas y añadir tareas en la vista Kanban.
+
+Creé el proyecto **Mantenimiento informático – Hotel Ría de Arousa**, basado en el servicio de mantenimiento mensual de la factura `F2026-0105`. Configuré las etapas **Pendiente**, **En curso** y **Hecho**, y añadí la tarea de mantenimiento en **Pendiente**. Dejé desmarcada la opción **Facturable**, ya que el servicio ya estaba incluido en esa factura.
+![Tablero del proyecto de mantenimiento de Hotel Ría de Arousa](capturas/021.png)
+
+
+## Apartado 10. Copia de seguridad final
+### Ejercicio 8. Copia final
+
+Generé una copia de seguridad de la base `real` en formato ZIP desde el gestor de bases de datos de Odoo. Con fecha `29/11/2026` y comprobé que contiene `dump.sql` y la carpeta `filestore/`. La copia se entrega por separado en el aula virtual.
+
+## Incidencias
+
+| Fecha | Síntoma | Causa | Solución |
+| --- | --- | --- | --- |
+| 25/11/2026 | Tras instalar Facturación, la vista de aplicaciones mostraba solo ese módulo. | Seguían activos los filtros **Aplicaciones** y **Módulo: fact**. | Quité esos dos filtros y dejé únicamente **Instalado**. Así pude comprobar los **57 módulos** visibles tras instalar Facturación, incluidos los que ya venían en la base. |
+| 26/11/2026 | No encontraba el menú **Plan de cuentas** que menciona el enunciado. | En mi instalación, el menú aparece con el nombre **Plan contable**. Al principio comprobé las cuentas desde la ficha de una categoría. | Localicé **Facturación → Configuración → Plan contable** y confirmé el código `705000` de Prestaciones de servicios. |
+| 29/11/2026 | El importador de etiquetas mostraba la opción de subir un archivo, pero no ofrecía una plantilla. | En la pantalla de importación de etiquetas no aparecía el botón **Descargar plantilla** indicado en la guía. | Preparé un CSV UTF-8 con las columnas `id` y `name`. Separé los valores de la columna **Tipo** y eliminé los repetidos para importar 13 etiquetas. |
+| 29/11/2026 | Odoo buscaba `Cliente,Mayorista` en el campo **Categoría** y dejaba campos como ciudad y teléfono sin asignar. | Abrí el CSV de clientes y proveedores desde la vista que quedó abierta tras importar las etiquetas. | Cancelé la carga y abrí el importador desde la lista principal de **Contactos**. Allí asigné la columna `category_id` al campo **Etiquetas**. |
+| 29/11/2026 | Odoo rechazaba `A Coruña` en el campo **Provincia** en dos contactos. | El nombre de la provincia en el Excel era distinto del que usa Odoo. | Cambié el valor de `state_id` a `A Coruña (La Coruña)` en Clínica Dental Miramar e Infodistribución Galicia. Conservé las ciudades originales. |
+| 29/11/2026 | Lucía Pereira Lago aparecía como compañía. | El primer CSV de personas de contacto no especificaba el campo `is_company`. | Añadí `is_company=False` a las 12 personas y volví a importar con los mismos ID externos para actualizar sus fichas. Comprobé que Lucía y Brais aparecían vinculados a Distribuciones Atlántico. |
+| 29/11/2026 | La importación de productos se bloqueaba con el aviso «Un producto de combinación debe incluir al menos una opción de combinación». | El CSV definía `KIT-001` como **Combinación** sin incluir sus opciones. | Importé los otros 13 productos por CSV y creé `KIT-001` a mano con los cuatro componentes de la hoja **Composición de packs**. |
+| 29/11/2026 | En la ficha de `SV-001` no aparecía el selector de unidad de medida. | La opción **Unidades de medida y empaquetados** estaba desactivada. | Activé la opción desde **Inventario → Configuración → Ajustes** y seleccioné **Horas** en `SV-001`. Mantuve el precio de venta en **40,00 € por hora sin IVA**. |
+| 29/11/2026 | La vista de productos mostraba 17 registros y el catálogo del Excel tenía 14. | La vista incluía también `DUA10`, `DUA21` y `DUA4`, tres registros de valoración de IVA en importaciones. | Revisé las referencias y comprobé que estaban los 14 productos de ParguelaPlus. Excluí los tres DUA al exportar el catálogo para la comparación. |
+| 29/11/2026 | La primera factura de cliente mostraba un recargo del **5,2 %** junto al IVA del **21 %**. | El borrador de Distribuciones Atlántico incluía el recargo de equivalencia previsto para Ferretería O Castro. | Quité el recargo del borrador de `F2026-0101` y mantuve el IVA del 21 %. Antes de confirmar comprobé que el total era **3.644,16 €**. |
+| 29/11/2026 | La factura intracomunitaria `F2026-0104` mostraba **29/11/2026** como fecha de factura. | Introduje el **15/10/2026** en **Fecha de vencimiento** en lugar de **Fecha de factura**. | Restablecí la factura a borrador, corregí la fecha al **15/10/2026** y la confirmé de nuevo. Conservó el número `F2026-0104`, el IVA del 0 % y el total de **2.650,50 €**. |
+| 29/11/2026 | `ID-77812` aparecía como número interno y el campo **Referencia de factura** estaba vacío. | Escribí la referencia del proveedor en el campo reservado al número interno de Odoo. | Restablecí la factura a borrador, puse `ID-77812` en **Referencia de factura** y dejé que Odoo asignara el número interno `FACTU/2026/10/0001`. |
+| 29/11/2026 | La factura de fibra y telefonía mostraba la cuenta `600000` y el impuesto `21% B`. | La línea sin producto quedó con los valores de mercaderías. | Restablecí la factura a borrador y cambié la cuenta a `629000` (**Otros servicios**) y el impuesto a `21% S` de compras. Volví a confirmar y comprobé que el total seguía siendo **107,69 €**. |
+| 29/11/2026 | En el XLSX de facturas emitidas, la columna de totales mostraba **0,00 €** en las seis facturas. | El campo etiquetado **Total (Impuestos incluidos)** se exportó como `quick_edit_total_amount`, que corresponde a la edición rápida. | Verifiqué los importes con el total de la lista de facturas de Odoo. La suma de **10.507,25 €** coincidía con la tabla del apartado 7, como se ve en la captura 17. |
+| 29/11/2026 | El XLSX de facturas emitidas tenía dos columnas `id` idénticas. | La exportación compatible incluyó dos veces el ID externo, aunque en el selector de campos figuraba una sola vez. | Conservé el XLSX tal como lo generó Odoo. Comprobé las seis filas por el número de factura y anoté la duplicación de la columna. |
+
+## 10. Declaración de uso de IA
+
+Utilicé **Claude** principalmente para preparar y corregir los CSV de importación en Odoo 19. Me ayudó a convertir las hojas del Excel en archivos compatibles con el importador, enlazar personas con empresas mediante ID externos y asignar a los productos los impuestos y proveedores correspondientes. También lo utilicé para resolver dudas durante la práctica y redactar el README a partir de las comprobaciones que hice en Odoo.
+
+Revisé y probé los CSV en mi instalación. Ajusté la provincia de dos contactos al nombre que reconoce Odoo, añadí `is_company=False` para que las personas de contacto quedaran como individuos y retiré `KIT-001` del CSV de productos. Configuré el pack a mano con los cuatro componentes del Excel, porque Odoo exigía que tuviera opciones de combinación al guardarlo.
+
+### Prompt:
+
+> A partir de `datos_parguelaplus.xlsx` y del apartado 5 del enunciado, ayúdame a preparar los CSV de importación para Odoo 19. Respeta el orden de carga y usa ID externos para enlazar las personas con sus empresas y los productos con sus categorías y proveedores. Utiliza los ID de impuestos que exporté de mi Odoo. Dame cada CSV listo para copiar y dime qué campos debo comprobar al pulsar **Probar**. Si un registro necesita un ajuste manual, indícame cuál y por qué.
