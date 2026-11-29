@@ -1,0 +1,14 @@
+id,name
+parguela_et_cliente,Cliente
+parguela_et_administracion_publica,Administración pública
+parguela_et_educacion,Educación
+parguela_et_intracomunitario,Intracomunitario
+parguela_et_mayorista,Mayorista
+parguela_et_minorista,Minorista
+parguela_et_vip,VIP
+parguela_et_proveedor,Proveedor
+parguela_et_alquiler,Alquiler
+parguela_et_hardware,Hardware
+parguela_et_servicios,Servicios
+parguela_et_servicios_profesionales,Servicios profesionales
+parguela_et_software,Software

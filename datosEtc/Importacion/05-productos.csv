@@ -1,0 +1,14 @@
+id,default_code,name,type,is_storable,categ_id/id,list_price,standard_price,taxes_id/id,supplier_taxes_id/id,seller_ids/partner_id/id,seller_ids/price,barcode,sale_ok,purchase_ok
+parguela_hw_001,HW-001,"Portátil Pro 14""",consu,True,parguela_cat_hardware,899,640,account.1_account_tax_template_s_iva21b,account.1_account_tax_template_p_iva21_bc,parguela_p001,640,8400000010016,True,True
+parguela_hw_002,HW-002,"Portátil Básico 15""",consu,True,parguela_cat_hardware,549,390,account.1_account_tax_template_s_iva21b,account.1_account_tax_template_p_iva21_bc,parguela_p001,390,8400000010023,True,True
+parguela_hw_003,HW-003,"Monitor 27"" QHD",consu,True,parguela_cat_hardware,279,185,account.1_account_tax_template_s_iva21b,account.1_account_tax_template_p_iva21_bc,parguela_p001,185,8400000010030,True,True
+parguela_hw_004,HW-004,Teclado y ratón inalámbricos,consu,True,parguela_cat_perifericos,39.9,21.5,account.1_account_tax_template_s_iva21b,account.1_account_tax_template_p_iva21_bc,parguela_p001,21.5,8400000010047,True,True
+parguela_hw_005,HW-005,Disco SSD 1 TB,consu,True,parguela_cat_hardware,89,58,account.1_account_tax_template_s_iva21b,account.1_account_tax_template_p_iva21_bc,parguela_p001,58,8400000010054,True,True
+parguela_hw_006,HW-006,Router wifi 6 profesional,consu,True,parguela_cat_redes,159,104,account.1_account_tax_template_s_iva21b,account.1_account_tax_template_p_iva21_bc,parguela_p001,104,8400000010061,True,True
+parguela_hw_007,HW-007,Cable de red Cat6 (3 m),consu,False,parguela_cat_redes,4.5,1.2,account.1_account_tax_template_s_iva21b,account.1_account_tax_template_p_iva21_bc,parguela_p001,1.2,,True,True
+parguela_sw_001,SW-001,Licencia antivirus empresa (1 año),service,False,parguela_cat_software,45,28,account.1_account_tax_template_s_iva21s,account.1_account_tax_template_p_iva21_sc,parguela_p002,28,,True,True
+parguela_sw_002,SW-002,Licencia ofimática en la nube (1 año),service,False,parguela_cat_software,126,99,account.1_account_tax_template_s_iva21s,account.1_account_tax_template_p_iva21_sc,parguela_p002,99,,True,True
+parguela_sv_001,SV-001,Hora de soporte técnico,service,False,parguela_cat_servicios,40,0,account.1_account_tax_template_s_iva21s,account.1_account_tax_template_p_iva21_sc,,,,True,False
+parguela_sv_002,SV-002,Instalación y configuración de equipo,service,False,parguela_cat_servicios,65,0,account.1_account_tax_template_s_iva21s,account.1_account_tax_template_p_iva21_sc,,,,True,False
+parguela_sv_003,SV-003,Mantenimiento informático mensual,service,False,parguela_cat_servicios,120,0,account.1_account_tax_template_s_iva21s,account.1_account_tax_template_p_iva21_sc,,,,True,False
+parguela_ed_001,ED-001,"Manual técnico ""Redes para pymes"" (impreso)",consu,True,parguela_cat_formacion,25,14,account.1_account_tax_template_s_iva4b,account.1_account_tax_template_p_iva4_bc,parguela_p001,14,8400000010139,True,True
