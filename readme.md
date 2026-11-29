@@ -130,6 +130,14 @@ Tras importar 13 productos y crear el pack `KIT-001` a mano, el catálogo de Par
 
 ![Catálogo de ParguelaPlus y registros DUA de Odoo](capturas/012.png)
 
+Para comprobar la importación, abrí la ficha de `HW-001` (Portátil Pro 14″). Verifiqué que tanto el impuesto de venta como el de compra eran del **21 % para bienes** (`21% B`).
+
+![Impuestos de venta y compra de HW-001](capturas/013a.png)
+
+En la pestaña **Compra**, comprobé que el proveedor era **Infodistribución Galicia S.A.** y que el precio de compra era de **640,00 €**.
+
+![Proveedor y precio de compra de HW-001](capturas/013b.png)
+
 ### Ajustes manuales
 
 - **`SV-001` · Hora de soporte técnico.** Activé las unidades de medida y seleccioné **Horas**. El precio quedó en **40,00 € por hora sin IVA** y el coste en **0,00 €**.
