@@ -219,3 +219,28 @@ En la factura de **Marta Gómez Fernández** apliqué el **21 % de IVA** y la **
 En la lista final comprobé que las cinco facturas figuraban como **Registrado** y que cada una mostraba la referencia original del proveedor. En esta vista Odoo muestra los importes de compra en negativo. En cada ficha, el importe adeudado aparece en positivo.
 
 ![Lista de facturas recibidas con las referencias de proveedor](capturas/020.png)
+
+## Apartado 8. Exportación y verificación
+
+### Ejercicio 6. Exportación y comparación de datos
+
+Exporté los registros de Odoo en formato XLSX con la opción **Compatible con la importación** activada para incluir los ID externos. Guardé los archivos en `datos/exportacion/` y comparé los recuentos con `datos_parguelaplus.xlsx`. En las hojas de facturas conté los números de factura distintos, ya que una misma factura puede ocupar varias filas.
+
+| Modelo | Registros en el Excel original | Registros exportados de Odoo | Diferencia y causa |
+| --- | ---: | ---: | --- |
+| Clientes | 8 | 8 | 0 |
+| Proveedores | 5 | 5 | 0 |
+| Personas de contacto | 12 | 12 | 0 |
+| Productos | 14 | 14 | 0. Excluí `DUA10`, `DUA21` y `DUA4` porque son registros de valoración de IVA de Odoo que no forman parte del catálogo de ParguelaPlus. |
+| Facturas emitidas | 6 | 6 | 0 |
+| Facturas recibidas | 5 | 5 | 0 |
+
+#### Comprobación de contactos y facturas
+
+Comparé el **NIF, la dirección y el teléfono** de Distribuciones Atlántico S.L., Clínica Dental Miramar S.L. e Infodistribución Galicia S.A. Los datos coincidían con el Excel original teniendo en cuenta los ajustes de importación: el prefijo `ES` en los NIF, el `+34` en los teléfonos y el nombre de provincia `A Coruña (La Coruña)`.
+
+En la exportación compatible de las facturas emitidas, Odoo generó dos columnas `id` con los mismos valores aunque seleccioné «ID externo» una sola vez. Conservé ambas columnas y comprobé las seis facturas por su número. El campo «Total (Impuestos incluidos)» exportaba el valor de edición rápida, que salía a cero. Para verificar los importes utilicé el total de la lista de Odoo que se ve en la captura 17. Las seis facturas sumaban **10.507,25 €**, igual que en la tabla del apartado 7.
+
+#### Exportación para la gestoría
+
+Guardé una exportación aparte de los ocho clientes en `datos/exportacion/07-clientes-gestoria.xlsx`. Incluí únicamente **nombre, NIF y dirección postal** (calle, código postal, ciudad, provincia y país).
