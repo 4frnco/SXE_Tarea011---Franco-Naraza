@@ -152,3 +152,70 @@ En la pestaña **Compra**, comprobé que el proveedor era **Infodistribución Ga
 | El importador buscaba `Cliente,Mayorista` como categoría de una etiqueta. | Había abierto el CSV desde la vista de etiquetas. Volví a la lista principal de Contactos y lo importé desde allí. |
 | Odoo no encontraba `A Coruña` en el campo Provincia. | Cambié el valor de la provincia a `A Coruña (La Coruña)` en las dos filas afectadas. Conservé la ciudad que figuraba en cada ficha. |
 | Una persona de contacto aparecía como compañía. | Añadí `is_company=False` al CSV de personas y repetí la importación con los mismos ID externos para actualizar las fichas. |
+
+## Apartado 6. Numeración de las facturas
+
+### Ejercicio 4. Numeración correlativa
+
+Antes de crear las facturas, dupliqué la base `real` desde el gestor de bases de datos de Odoo. Llamé a la copia `real_antes_facturas` y dejé desmarcada la opción **Neutralize** para conservar la configuración en el duplicado. Después volví a entrar en `real` para registrar las facturas.
+
+![Base real y duplicado anterior a las facturas](capturas/014.png)
+
+En la primera factura de cliente escribí `F2026-0101` antes de confirmarla. Introduje las siguientes en orden de fecha y dejé que Odoo asignara los números automáticamente. En la lista final comprobé que las seis facturas estaban registradas y que la serie iba de `F2026-0101` a `F2026-0106` sin saltos. La captura 17 muestra la serie completa.
+
+## Apartado 7. Facturas de octubre
+
+### Ejercicio 5. Facturas emitidas y recibidas
+
+Introduje las facturas a mano a partir de las hojas **Facturas emitidas** y **Facturas recibidas** de `datos_parguelaplus.xlsx`. Comprobé los importes y dejé todas las facturas pendientes de cobro o de pago para la UD3.
+
+#### Facturas emitidas
+
+| Número | Fecha | Cliente | Base | Total |
+| --- | --- | --- | ---: | ---: |
+| `F2026-0101` | 02/10/2026 | Distribuciones Atlántico S.L. | 3.011,70 € | 3.644,16 € |
+| `F2026-0102` | 06/10/2026 | Academia Castelao S.Coop. | 1.520,80 € | 1.840,17 € |
+| `F2026-0103` | 09/10/2026 | Ferretería O Castro | 249,00 € | 314,24 € |
+| `F2026-0104` | 15/10/2026 | Tecnologias do Minho Lda. | 2.650,50 € | 2.650,50 € |
+| `F2026-0105` | 21/10/2026 | Hotel Ría de Arousa S.A. | 480,00 € | 580,80 € |
+| `F2026-0106` | 28/10/2026 | Clínica Dental Miramar S.L. | 1.228,00 € | 1.477,38 € |
+| **Total** | | | **9.140,00 €** | **10.507,25 €** |
+
+En la factura de **Ferretería O Castro** comprobé que las dos líneas tenían **IVA del 21 %** y **recargo de equivalencia del 5,2 %**. El IVA sumó **52,29 €** y el recargo **12,95 €**. También comprobé que la factura de Distribuciones Atlántico llevaba el IVA del 21 % sin recargo.
+
+![Factura F2026-0103 con IVA y recargo de equivalencia](capturas/015.png)
+
+En la factura de **Tecnologias do Minho**, la posición fiscal **Régimen Intracomunitario** aplicó el impuesto `0% UE B`. La base y el total quedaron en **2.650,50 €**. Corregí la fecha de la factura al **15/10/2026** y comprobé que al confirmarla de nuevo conservaba el número `F2026-0104`.
+
+![Factura intracomunitaria F2026-0104 con IVA del 0 %](capturas/016.png)
+
+La lista de facturas de cliente muestra los seis números consecutivos, las fechas de octubre y el estado **Registrado**.
+
+![Lista de facturas emitidas con la numeración correlativa](capturas/017.png)
+
+Imprimí la factura `F2026-0101` en PDF. Comprobé que aparecen el logo, el nombre, el NIF, la dirección y el IBAN de **ParguelaPlus S.L.**, además del número de factura y el total de **3.644,16 €**.
+
+![PDF de la factura F2026-0101](capturas/018.png)
+
+#### Facturas recibidas
+
+Guardé el número original de cada proveedor en el campo **Referencia de factura**. Odoo asignó por separado el número interno al registrar cada factura.
+
+| Proveedor | Referencia original | Base | Total a pagar |
+| --- | --- | ---: | ---: |
+| Infodistribución Galicia S.A. | `ID-77812` | 5.635,00 € | 6.818,35 € |
+| Licencias Atlántico S.L. | `LA/2026/0458` | 1.468,00 € | 1.776,28 € |
+| Telecomunicaciones Vigo S.L. | `TV-26-10-0093` | 89,00 € | 107,69 € |
+| Marta Gómez Fernández | `MG-2026-041` | 250,00 € | 265,00 € |
+| Inmobiliaria Bouzas S.L. | `AL-2026-10` | 1.100,00 € | 1.122,00 € |
+| **Total** | | **8.542,00 €** | **10.089,32 €** |
+
+En las facturas de fibra, asesoría y alquiler introduje una línea con descripción y dejé vacío el campo **Producto**. Para la fibra utilicé la cuenta `629000`, para la asesoría la `623000` y para el alquiler la `621000`.
+
+En la factura de **Marta Gómez Fernández** apliqué el **21 % de IVA** y la **retención del 15 %**. Sobre una base de **250,00 €**, el IVA sumó **52,50 €** y la retención restó **37,50 €**, con un total a pagar de **265,00 €**. En la factura del alquiler, el IVA de **231,00 €** y la retención del **19 %** (**209,00 €**) dejaron un total a pagar de **1.122,00 €**.
+
+![Factura de asesoría con retención del 15 %](capturas/019.png)
+
+En la lista final comprobé que las cinco facturas figuraban como **Registrado** y que cada una mostraba la referencia original del proveedor. En esta vista Odoo muestra los importes de compra en negativo. En cada ficha, el importe adeudado aparece en positivo.
+
+![Lista de facturas recibidas con las referencias de proveedor](capturas/020.png)
